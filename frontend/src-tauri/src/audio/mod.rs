@@ -1,5 +1,6 @@
 // src/audio/mod.rs
 pub mod audio_processing;
+pub mod decoder;
 pub mod encode;
 pub mod ffmpeg;
 pub mod vad;
@@ -37,6 +38,15 @@ pub mod playback_monitor; // NEW: Playback device detection for BT warnings
 
 // Transcription module (provider abstraction, engine management, worker pool)
 pub mod transcription;
+
+// Shared utilities for import and retranscription
+pub(crate) mod common;
+
+// Retranscription module (re-process stored audio with different settings)
+pub mod retranscription;
+
+// Import module (import external audio files as new meetings)
+pub mod import;
 
 pub use devices::{
     default_input_device, default_output_device, get_device_and_config, list_audio_devices,
@@ -99,4 +109,7 @@ pub use diagnostics::{
 pub use ffmpeg_mixer::{FFmpegAudioMixer, BufferStats, RNNOISE_APPLY_ENABLED};
 
 pub use vad::{extract_speech_16k};
+
+// Export decoder for retranscription
+pub use decoder::{decode_audio_file, DecodedAudio};
 
